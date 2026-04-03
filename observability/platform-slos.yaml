@@ -1,0 +1,13 @@
+service: platform-api
+slos:
+  - name: latency:p95
+    objective: "95% of requests under 250ms"
+  - name: availability
+    objective: "99.95%"
+  - name: error-budget
+    objective: "Monthly error-budget burn below 25%"
+logging:
+  sink: ELK
+dashboards:
+  - Prometheus
+  - Grafana

@@ -1,0 +1,20 @@
+openapi: 3.0.3
+info:
+  title: DoiT Internal Platform API
+  version: 0.1.0
+  description: Self-service internal platform api for provisioning cloud environments and platform capabilities.
+paths:
+  /environments:
+    post:
+      summary: Create a self-service environment request
+      requestBody:
+        required: true
+      responses:
+        "202":
+          description: Accepted
+  /environments/{environmentId}:
+    get:
+      summary: Fetch environment provisioning status
+      responses:
+        "200":
+          description: Status returned

@@ -1,0 +1,23 @@
+name: platform-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  terraform-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Terraform structure
+        run: |
+          test -f terraform/modules/gke_foundation/main.tf
+          test -f terraform/modules/eks_runtime/main.tf
+
+  atlantis-policy-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Atlantis-compatible review gate
+        run: echo "Atlantis plan review and SOC 2 / GDPR policy checks would run here."
